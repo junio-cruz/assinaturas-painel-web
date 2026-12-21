@@ -19,7 +19,7 @@ const PAGE_SIZE = 20;
 
 export function useAssinaturasPaginadas() {
   return useInfiniteQuery({
-    queryKey: ["assinaturas", "paginado"],
+    queryKey: ["subscriptions", "paginado"],
     queryFn: ({ pageParam }) =>
       fetchAssinaturas({ limit: PAGE_SIZE, cursor: pageParam }),
     initialPageParam: null as string | null,
@@ -29,14 +29,14 @@ export function useAssinaturasPaginadas() {
 
 export function useTodasAssinaturas() {
   return useQuery({
-    queryKey: ["assinaturas", "todos"],
+    queryKey: ["subscriptions", "todos"],
     queryFn: () => fetchTodasAssinaturas(),
   });
 }
 
 export function useAssinaturaPorId(id: string) {
   return useQuery({
-    queryKey: ["assinaturas", "todos"],
+    queryKey: ["subscriptions", "todos"],
     queryFn: () => fetchTodasAssinaturas(),
     select: (items) => items.find((a) => a.id === id),
   });
@@ -56,7 +56,7 @@ export function useCriarAssinatura() {
   return useMutation({
     mutationFn: criarAssinatura,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["assinaturas"] });
+      queryClient.invalidateQueries({ queryKey: ["subscriptions"] });
     },
   });
 }
@@ -67,7 +67,7 @@ export function useCancelarAssinatura() {
   return useMutation({
     mutationFn: cancelarAssinatura,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["assinaturas"] });
+      queryClient.invalidateQueries({ queryKey: ["subscriptions"] });
       queryClient.invalidateQueries({ queryKey: ["cobrancas"] });
     },
   });
