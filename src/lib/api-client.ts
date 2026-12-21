@@ -1,3 +1,5 @@
+import { encerrarSessaoLocal, obterToken } from "./session";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5080";
 
 export class ApiError extends Error {
@@ -27,19 +29,21 @@ export async function apiFetch<T>(
 ): Promise<T> {
   const { idempotencyKey, headers, ...rest } = options;
 
+  const token = obterToken();
   const response = await fetch(`${API_URL}${path}`, {
     ...rest,
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       ...headers,
     },
     cache: "no-store",
   });
 
-  if (response.status === 401) {
+  if (response.status === 401 && !path.startsWith("/auth/")) {
     if (typeof window !== "undefined") {
-      document.cookie = "painel_session=; path=/; max-age=0";
+      encerrarSessaoLocal();
       window.location.href = "/login";
     }
     throw new ApiError(401, "Sessão expirada.");

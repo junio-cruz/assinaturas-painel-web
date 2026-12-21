@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { encerrarSessaoLocal } from "@/lib/session";
+import { logout as apiLogout } from "@/features/auth/api";
 import { Button } from "@/components/ui/button";
 
 const NAV = [
@@ -18,7 +19,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  function logout() {
+  async function logout() {
+    try {
+      await apiLogout();
+    } catch {
+      // Sessão já pode estar expirada/revogada; encerramos localmente de qualquer forma.
+    }
     encerrarSessaoLocal();
     queryClient.clear();
     router.push("/login");
