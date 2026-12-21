@@ -12,6 +12,7 @@ const NAV = [
   { href: "/subscriptions", label: "Assinaturas" },
   { href: "/cobrancas", label: "Cobranças" },
   { href: "/plans", label: "Planos" },
+  { href: "/chat", label: "Assistente" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
