@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-laranja-50: #fff7ed;
+  --color-laranja-100: #ffedd5;
+  --color-laranja-200: #fed7aa;
+  --color-laranja-300: #fdba74;
+  --color-laranja-400: #fb923c;
+  --color-laranja-500: #f97316;
+  --color-laranja-600: #ea580c;
+  --color-laranja-700: #c2410c;
+  --color-laranja-800: #9a3412;
+  --color-laranja-900: #7c2d12;
+
+  --color-marrom-50: #faf7f2;
+  --color-marrom-100: #f0e8dc;
+  --color-marrom-200: #e0d0b8;
+  --color-marrom-300: #cbb28a;
+  --color-marrom-400: #b08d5f;
+  --color-marrom-500: #9a7448;
+  --color-marrom-600: #7d5a38;
+  --color-marrom-700: #63452d;
+  --color-marrom-800: #4e3726;
+  --color-marrom-900: #3f2d20;
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  @apply bg-zinc-100 text-zinc-900 antialiased;
+}
