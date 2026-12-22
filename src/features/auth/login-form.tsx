@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { salvarSessao } from "@/lib/session";
+import { salvarSessao, destinoPadrao } from "@/lib/session";
 import { requestLoginCode, verifyLoginCode } from "./api";
 import { ApiError } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ export function LoginForm() {
   const [erro, setErro] = useState<string | null>(null);
   const [erros, setErros] = useState<{ email?: string; codigo?: string }>({});
 
-  const destino = () => searchParams.get("next") ?? "/dashboard";
+  const next = searchParams.get("next");
 
   async function pedirCodigo(e: React.FormEvent) {
     e.preventDefault();
@@ -55,8 +55,8 @@ export function LoginForm() {
     setEnviando(true);
     try {
       const sessao = await verifyLoginCode(email, codigo);
-      salvarSessao(sessao.token, sessao.email);
-      router.push(destino());
+      salvarSessao(sessao.token, sessao.email, sessao.role);
+      router.push(next ?? destinoPadrao(sessao.role));
       router.refresh();
     } catch (err) {
       setErro(err instanceof ApiError ? err.message : "Código inválido. Tente novamente.");
@@ -116,7 +116,10 @@ export function LoginForm() {
         {enviando ? "Enviando..." : "Receber código de acesso"}
       </Button>
       <p className="text-center text-xs text-zinc-500">
-        Login sem senha: enviaremos um código para o seu e-mail.
+        Login sem senha: enviaremos um código para o seu e-mail.{" "}
+        <a href="/signup" className="text-laranja-600 underline">
+          Criar conta de cliente
+        </a>
       </p>
     </form>
   );

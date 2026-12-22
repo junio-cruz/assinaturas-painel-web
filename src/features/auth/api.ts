@@ -1,10 +1,13 @@
 import { apiFetch } from "@/lib/api-client";
+import type { Role } from "@/lib/session";
 
 export interface VerifyCodeResponse {
   token: string;
   tokenType: string;
   expiraEmUtc: string;
   email: string;
+  role: Role;
+  clienteId: string | null;
 }
 
 export function requestLoginCode(email: string) {
@@ -19,6 +22,13 @@ export function verifyLoginCode(email: string, codigo: string) {
     method: "POST",
     body: JSON.stringify({ email, codigo }),
   });
+}
+
+export function register(nome: string, email: string) {
+  return apiFetch<{ usuarioId: string; clienteId: string; email: string; role: Role; status: string }>(
+    "/auth/register",
+    { method: "POST", body: JSON.stringify({ nome, email }) }
+  );
 }
 
 export function logout() {
